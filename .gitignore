@@ -1,0 +1,67 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vite-source-tags.js
+
+# FRONTEND
+
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.vscode/
+backend/
+
+
+# BACKEND LARAVEL
+
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+backend/vendor/
+backend/node_modules/
+
+backend/public/storage
+backend/public/hot
+
+backend/storage/app/public/*
+backend/storage/logs/*
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+
+
+# DATABASE
+
+*.sql
+*.sqlite
+*.sqlite3
+
+
+# LAINNYA
+
+*.log
+.DS_Store

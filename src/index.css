@@ -1,0 +1,660 @@
+@import "tailwindcss" source("./");
+
+
+/* =========================================
+   THEME CONFIGURATION
+========================================= */
+
+@theme {
+
+  --font-display:
+    "Bricolage Grotesque Variable",
+    "Bricolage Grotesque",
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+
+  --font-sans:
+    "Instrument Sans Variable",
+    "Instrument Sans",
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+
+  --font-mono:
+    "JetBrains Mono Variable",
+    "JetBrains Mono",
+    ui-monospace,
+    SFMono-Regular,
+    monospace;
+
+
+  /* BACKGROUND */
+
+  --color-paper: #f4efe4;
+  --color-paper-deep: #eae3d3;
+
+
+  /* TEXT */
+
+  --color-ink: #14171c;
+  --color-ink-soft: #3b4149;
+  --color-muted: #6b7077;
+
+
+  /* BORDER */
+
+  --color-line: #d8d0bf;
+
+
+  /* ACCENT */
+
+  --color-accent: #d4511e;
+  --color-accent-deep: #a83c12;
+  --color-accent-soft: #f6ddca;
+  --color-accent-light: #f08a5d;
+
+
+  /* TEAL */
+
+  --color-teal: #1f5c52;
+  --color-teal-soft: #d9e8e2;
+
+
+  /* BLUE */
+
+  --color-blue: #24406b;
+  --color-blue-soft: #dbe3ef;
+
+}
+
+
+/* =========================================
+   GLOBAL BASE STYLE
+========================================= */
+
+@layer base {
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+}
+
+
+/* =========================================
+   BACKGROUND GRID LIGHT
+========================================= */
+
+@utility bg-grid {
+
+  background-image:
+
+    linear-gradient(
+      to right,
+      color-mix(
+        in srgb,
+        var(--color-ink) 8%,
+        transparent
+      ) 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      to bottom,
+      color-mix(
+        in srgb,
+        var(--color-ink) 8%,
+        transparent
+      ) 1px,
+      transparent 1px
+    );
+
+  background-size: 44px 44px;
+
+}
+
+
+/* =========================================
+   BACKGROUND GRID DARK
+========================================= */
+
+@utility bg-grid-dark {
+
+  background-image:
+
+    linear-gradient(
+      to right,
+      color-mix(
+        in srgb,
+        #f4efe4 8%,
+        transparent
+      ) 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      to bottom,
+      color-mix(
+        in srgb,
+        #f4efe4 8%,
+        transparent
+      ) 1px,
+      transparent 1px
+    );
+
+  background-size: 44px 44px;
+
+}
+
+
+/* =========================================
+   MARQUEE / TEKS BERJALAN
+========================================= */
+
+@keyframes marquee {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+
+
+/* =========================================
+   SLOW SPIN ANIMATION
+========================================= */
+
+@keyframes spin-slow {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+.spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+
+/* =========================================
+   CUSTOM SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border: 2px solid var(--color-paper);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+
+/* =========================================
+   ANIMATION KEYFRAMES
+========================================= */
+
+
+/* FADE UP */
+
+@keyframes portoNaik {
+
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+}
+
+
+/* FOTO PROFIL DAN MODAL */
+
+@keyframes portoFoto {
+
+  from {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 12px;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+
+}
+
+
+/* FADE IN */
+
+@keyframes portoMasuk {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+
+/* FILTER BUTTON */
+
+@keyframes portoPilih {
+
+  0% {
+    scale: 0.96;
+  }
+
+  100% {
+    scale: 1;
+  }
+
+}
+
+
+/* =========================================
+   PORTFOLIO ANIMATION
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  #root {
+
+    --porto-ease: cubic-bezier(
+      0.2,
+      0.75,
+      0.23,
+      1
+    );
+
+  }
+
+
+  /* =====================================
+     NAVBAR ANIMATION
+  ===================================== */
+
+  #root header {
+
+    animation:
+      portoMasuk
+      0.4s
+      ease-out;
+
+  }
+
+
+  /* =====================================
+     HOME / HERO SECTION
+  ===================================== */
+
+  #beranda > div:first-child > div:first-child > * {
+
+    animation:
+      portoNaik
+      0.62s
+      var(--porto-ease)
+      backwards;
+
+  }
+
+
+  /* NAMA LENGKAP */
+
+  #beranda > div:first-child > div:first-child > :nth-child(2) {
+
+    animation-delay: 0.07s;
+
+  }
+
+
+  /* LABEL KEAHLIAN */
+
+  #beranda > div:first-child > div:first-child > :nth-child(3) {
+
+    animation-delay: 0.14s;
+
+  }
+
+
+  /* DESKRIPSI */
+
+  #beranda > div:first-child > div:first-child > :nth-child(4) {
+
+    animation-delay: 0.21s;
+
+  }
+
+
+  /* TOMBOL LIHAT PROJECT DAN HUBUNGI */
+
+  #beranda > div:first-child > div:first-child > :nth-child(5) {
+
+    animation-delay: 0.28s;
+
+  }
+
+
+  /* LOKASI DAN STATUS */
+
+  #beranda > div:first-child > div:first-child > :nth-child(6) {
+
+    animation-delay: 0.35s;
+
+  }
+
+
+  /* =====================================
+     FOTO PROFIL UTAMA
+  ===================================== */
+
+  #beranda > div:first-child > div:last-child {
+
+    animation:
+      portoFoto
+      0.85s
+      var(--porto-ease)
+      0.12s
+      backwards;
+
+  }
+
+
+  /* =====================================
+     STATISTIK HOME
+  ===================================== */
+
+  #beranda > div:nth-child(2) > div {
+
+    animation:
+      portoNaik
+      0.48s
+      var(--porto-ease)
+      0.32s
+      backwards;
+
+  }
+
+
+  /* STATISTIK KEDUA */
+
+  #beranda > div:nth-child(2) > :nth-child(2) {
+
+    animation-delay: 0.39s;
+
+  }
+
+
+  /* STATISTIK KETIGA */
+
+  #beranda > div:nth-child(2) > :nth-child(3) {
+
+    animation-delay: 0.46s;
+
+  }
+
+
+  /* STATISTIK KEEMPAT */
+
+  #beranda > div:nth-child(2) > :nth-child(4) {
+
+    animation-delay: 0.53s;
+
+  }
+
+
+  /* =====================================
+     SCROLL REVEAL ANIMATION
+  ===================================== */
+
+  @supports (animation-timeline: view()) {
+
+
+    /* TENTANG SAYA */
+
+    #tentang > div:first-child,
+
+    #tentang > div:last-child > div:last-child,
+
+
+    /* KEAHLIAN DAN TOOLS */
+
+    #keahlian > div > div:first-child,
+
+    #keahlian > div > div:last-child > article,
+
+
+    /* PROJECT */
+
+    #proyek > div:first-child,
+
+    #proyek > div:nth-child(2),
+
+    #proyek > div:nth-child(n+3) > div:first-child,
+
+    #proyek article,
+
+
+    /* PENGALAMAN KERJA DAN ORGANISASI */
+
+    #pengalaman > div > div:first-child,
+
+    #pengalaman article,
+
+
+    /* PENDIDIKAN DAN SERTIFIKAT */
+
+    #pendidikan > div:first-child,
+
+    #pendidikan article,
+
+
+    /* KONTAK */
+
+    #kontak > div > *,
+
+
+    /* FOOTER */
+
+    #root footer {
+
+      animation:
+        portoNaik
+        1s
+        var(--porto-ease)
+        backwards;
+
+      animation-timeline: view();
+
+      animation-range: entry 0% entry 45%;
+
+    }
+
+  }
+
+
+  /* =====================================
+     FILTER KATEGORI PROJECT
+  ===================================== */
+
+  #proyek button[aria-pressed="true"] {
+
+    animation:
+      portoPilih
+      0.25s
+      ease-out;
+
+  }
+
+
+  /* =====================================
+     ANIMASI KATEGORI PROJECT
+  ===================================== */
+
+  #proyek > div:nth-child(n+3) {
+
+    animation:
+      portoMasuk
+      0.35s
+      ease-out;
+
+  }
+
+
+  /* =====================================
+     POPUP DETAIL PROJECT
+  ===================================== */
+
+  #proyek dialog[open] {
+
+    animation:
+      portoFoto
+      0.32s
+      var(--porto-ease);
+
+  }
+
+
+  /* BACKGROUND POPUP */
+
+  #proyek dialog[open]::backdrop {
+
+    animation:
+      portoMasuk
+      0.24s
+      ease-out;
+
+  }
+
+
+  /* =====================================
+     TRANSISI BUTTON DAN CARD
+  ===================================== */
+
+  #root :is(a, button),
+  #root article {
+
+    transition:
+      translate 0.24s ease,
+      scale 0.18s ease,
+      color 0.2s,
+      background-color 0.2s,
+      border-color 0.2s;
+
+  }
+
+
+  /* =====================================
+     HOVER ANIMATION DESKTOP
+  ===================================== */
+
+  @media (hover: hover) and (pointer: fine) {
+
+
+    /* BUTTON DAN LINK */
+
+    #root :is(a, button):hover {
+
+      translate: 0 -2px;
+
+    }
+
+
+    /* CARD SKILLS, PROJECT DAN LAINNYA */
+
+    #root article:hover {
+
+      translate: 0 -4px;
+
+    }
+
+  }
+
+
+  /* =====================================
+     ANIMASI KETIKA BUTTON DIKLIK
+  ===================================== */
+
+  #root :is(a, button):active {
+
+    scale: 0.97;
+
+  }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION / ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .spin-slow {
+
+    animation: none;
+
+  }
+
+}
