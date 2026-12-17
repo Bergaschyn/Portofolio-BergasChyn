@@ -25,43 +25,63 @@ dist-ssr
 .vite-source-tags.js
 
 # FRONTEND
-
 node_modules/
 dist/
+dist-ssr/
+*.local
+.vite/
+.vite-source-tags.js
+.vercel/
+.railway/
+
+# ENVIRONMENT
 .env
 .env.*
 !.env.example
-.vscode/
-backend/
 
+# LARAVEL
+/backend/vendor/
+/backend/public/hot
+/backend/public/storage
+/backend/public/uploads/
+/backend/.phpunit.result.cache
 
-# BACKEND LARAVEL
+# LARAVEL CACHE
+/backend/bootstrap/cache/*
+!/backend/bootstrap/cache/.gitignore
 
-backend/.env
-backend/.env.*
-!backend/.env.example
-
-backend/vendor/
-backend/node_modules/
-
-backend/public/storage
-backend/public/hot
-
-backend/storage/app/public/*
-backend/storage/logs/*
-backend/storage/framework/cache/data/*
-backend/storage/framework/sessions/*
-backend/storage/framework/views/*
-
+# LARAVEL STORAGE
+/backend/storage/**
+!/backend/storage/**/
+!/backend/storage/**/.gitignore
 
 # DATABASE
-
 *.sql
+*.sql.*
 *.sqlite
+*.sqlite-*
 *.sqlite3
+*.db
+*.dump
+*.bak
 
+# SECURITY
+*.key
+*.pem
+*.p12
+*.pfx
+auth.json
+.npmrc
 
-# LAINNYA
+# BACKUP
+*.zip
+*.tar.gz
 
+# LOGS
 *.log
+logs/
+
+# EDITOR
+.vscode/
+.idea/
 .DS_Store
